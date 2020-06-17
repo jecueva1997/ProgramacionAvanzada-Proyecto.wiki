@@ -1,4 +1,4 @@
-# ![](https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/port.jpg)
+![](https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/port.jpg)
 # UNIVERSIDAD TÉCNICA PARTICULAR DE LOJA
 ## Programación Avanzada
 ### Ciencias de la Computación
