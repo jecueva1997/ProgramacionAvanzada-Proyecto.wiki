@@ -5,14 +5,15 @@
 ## Proyecto
 
 **Integrantes:**
-* Jeferson Cueva
-* Jordy Esparza
+> Jeferson Cueva
+
+> Jordy Esparza
 
 **Docente:**
-* Ing. Jorge Lopez
+> Ing. Jorge Lopez
 
 **Ciclo:**
 
-* 4
+> 4
 
-**Abril/2020 - Agosto/2020**
+>>**Abril/2020 - Agosto/2020**
