@@ -1,28 +1,17 @@
 <p align="center">
   <br>
   <img src="https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/port.jpg">
-  <br>
+  <br><br><b>UNIVERSIDAD TÉCNICA PARTICULAR DE LOJA
+  <br><i>LA UNIVERSIDAD CATÓLICA DE LOJA</i>
+  <br><br>Programación Avanzada
+  <br><br>Ciencias de la Computación
+  <br><br><i>Cuarto Ciclo</i>
+  <br><br>Proyecto
+  <br><br>Integrantes:
+  <br><br><i>Jeferson Cueva
+  <br>Jordy Esparza</i>
+  <br><br>Docente:
+  <br><br><i>Ing. Jorge Lopez</i>
+  <br><br>Abril/2020 - Agosto/2020
+  </b>
 </p>
-<body text="orange">
-<p align="center"><font size="19">UNIVERSIDAD TÉCNICA PARTICULAR DE LOJA</font></p>
-</body>
-
-<h3>LA UNIVERSIDAD CATÓLICA DE LOJA</h3>
-
-## Programación Avanzada
-### Ciencias de la Computación
-## Proyecto
-
-**Integrantes:**
-> _Jeferson Cueva_
-
-> _Jordy Esparza_
-
-**Docente:**
-> Ing. Jorge Lopez
-
-**Ciclo:**
-
-> 4
-
->> **Abril/2020 - Agosto/2020**
