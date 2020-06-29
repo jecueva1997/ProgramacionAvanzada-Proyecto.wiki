@@ -20,7 +20,7 @@
 # Big Data
 <p align="center">
   <br>
-  <img src="https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/Apache-Spark.jpg">
+  <img src="https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/Big-data-830x553.jpg">
   <br>
 </p>
 
@@ -75,6 +75,25 @@ Es un framework de programación que sirve para el procesamiento de datos distri
 ## Funcionamiento de Apache Spark
 Es un motor de procesamiento distribuido responsable de distribuir y monitorizar aplicaciones que llegan a constar de múltiples tareas de procesamiento de datos sobre varias maquinas de trabajo, que forman un cluster. Es posible leer los datos desde diferentes soluciones de almacenamiento como Amazon S3 o Google Storage, sistemas de almacenamiento distribuido como HDFS(Sistema de Ficheros Distribuidos de Hadoop), sistemas key-value como Apache Cassandra o buses de mensajes como Kafka(plataforma distribuida de trasmición de datos que permite publicar, almacenar y procesar flujos de registros).
 
+## Características
+* Esta integrado con Apache Hadoop.
+
+* Trabaja en memoria, consiguiendo mayor velocidad de procesamiento.
+
+* Nos proporciona API para Java, Scala, Python y R.
+
+* Permite procesamiento en tiempo real de datos.
+
+* Resilient Distributed Dataset (RDD), ya que usa la evaluación perezosa, lo que significa que en todas las transformaciones que vamos realizando sobre los RDD, no se resuelven, si no que se van almacenando en un grafo acíclico dirigido (DAG).[5]
+
+## Componentes
+* __Spark Core__: conjunto de librerías donde se apoya el resto de módulos, núcleo del framework.
+
+* __Spark SQL__: es el modulo para el procesamiento de datos estructurados y semiestructurados, que servira para poder transformar y realizar operaciones sobre los dataframes.
+
+* __Spark MLLib__: libreria que contiene numerosos algoritmos de Machine Learning.
+
+* __Spark Graph__: permite el procesamiento e interacción con grafos. 
 
 
 ### Referencias
@@ -85,3 +104,5 @@ Es un motor de procesamiento distribuido responsable de distribuir y monitorizar
 [3] https://www.master-bigdata.com/ventajas-y-desventajas-big-data/
 
 [4] https://www.icemd.com/digital-knowledge/articulos/apache-spark-introduccion-que-es-y-como-funciona/
+
+[5] https://openwebinars.net/blog/que-es-apache-spark/
