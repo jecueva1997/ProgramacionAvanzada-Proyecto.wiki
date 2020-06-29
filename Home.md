@@ -29,19 +29,19 @@ En otras palabras podemos decir que Big Data es un término de carácter evoluti
 
 Consta de 3 pasos que abren paso a nuevas oportunidades, las cuales son:
 
-1. Integrar: tiene la funcionalidad de concretar datos de numerosas fuentes y aplicaciones distintas, para lo cual es necesario incorporar los datos, procesarlos y asegurarse de que estén formateados y disponibles de tal forma que los analistas puedan utilizarlos.
+1. __Integrar__: tiene la funcionalidad de concretar datos de numerosas fuentes y aplicaciones distintas, para lo cual es necesario incorporar los datos, procesarlos y asegurarse de que estén formateados y disponibles de tal forma que los analistas puedan utilizarlos.
 
-2. Gestionar: el Big Data requiere almacenamiento y para lo cual se puede usar la nube y on premises. Sin embargo en la actualidad las personas usan mas la nube por el simple echo de ser compatible con los requisitos tecnológicos actuales y además porque le permite incorporar recursos a medida que los vaya necesitando.
+2. __Gestionar__: el Big Data requiere almacenamiento y para lo cual se puede usar la nube y on premises. Sin embargo en la actualidad las personas usan mas la nube por el simple echo de ser compatible con los requisitos tecnológicos actuales y además porque le permite incorporar recursos a medida que los vaya necesitando.
 
-3. Analizar: permite realizar un análisis visual de los diversos conjuntos de datos y además seguirlos explorando para realizar nuevos descubrimientos     
+3. __Analizar__: permite realizar un análisis visual de los diversos conjuntos de datos y además seguirlos explorando para realizar nuevos descubrimientos     
 
 ## Las 3 V de Big Data
 
-* Volumen: debido a que tiene que tratar con grandes volúmenes de datos no estructurados y de baja densidad como por ejemplo los datos de twitter, en donde para algunas organizaciones podría representar decenas de terabytes de datos.
+* __Volumen__: debido a que tiene que tratar con grandes volúmenes de datos no estructurados y de baja densidad como por ejemplo los datos de twitter, en donde para algunas organizaciones podría representar decenas de terabytes de datos.
 
-* Velocidad: hace referencia al ritmo en el que recibe los datos y también a la aplicación de alguna acción, en donde la mayor velocidad de los datos se encuentra directamente en la memoria.
+* __Velocidad__: hace referencia al ritmo en el que recibe los datos y también a la aplicación de alguna acción, en donde la mayor velocidad de los datos se encuentra directamente en la memoria.
 
-* Variedad: en este apartado se hace referencia a los distintos tipos de datos que hay disponibles, en la cual Big Data se encarga de transformarlos a datos no estructurados. Pero hay que tener en cuenta que si son datos de texto, audio o video se requerirá un preprocesamiento adicional para lograr obtener un significado y habilitar los metadatos.[2]
+* __Variedad__: en este apartado se hace referencia a los distintos tipos de datos que hay disponibles, en la cual Big Data se encarga de transformarlos a datos no estructurados. Pero hay que tener en cuenta que si son datos de texto, audio o video se requerirá un preprocesamiento adicional para lograr obtener un significado y habilitar los metadatos.[2]
  
 ## Ventajas 
 
@@ -57,6 +57,15 @@ Consta de 3 pasos que abren paso a nuevas oportunidades, las cuales son:
 
 * Ciberseguridad y la política de seguridad de datos.
 
+# Apache Spark
+
+## Definición
+Es un framework de programación que sirve para el procesamiento de datos distribuidos, diseñado para ser rápido y de propósito general, que garantizara una gran flexibilidad e interconexión con otros módulos de Apache. La parte de esencia de spark consta de diferentes APIs y módulos que se ha utilizado en todas la etapas de ciclo de vida del dato, en la que se puede incluir desde el soporte para el análisis interactivo de datos con SQL.[4]
+
+## Funcionamiento de Apache Spark
+Es un motor de procesamiento distribuido responsable de distribuir y monitorizar aplicaciones que llegan a constar de múltiples tareas de procesamiento de datos sobre varias maquinas de trabajo, que forman un cluster. Es posible leer los datos desde diferentes soluciones de almacenamiento como Amazon S3 o Google Storage, sistemas de almacenamiento distribuido como HDFS(Sistema de Ficheros Distribuidos de Hadoop), sistemas key-value como Apache Cassandra o buses de mensajes como Kafka(plataforma distribuida de trasmición de datos que permite publicar, almacenar y procesar flujos de registros).
+
+
 
 ### Referencias
 [1] https://www.masterbigdataucm.com/que-es-big-data/
@@ -64,3 +73,5 @@ Consta de 3 pasos que abren paso a nuevas oportunidades, las cuales son:
 [2] https://www.oracle.com/es/big-data/what-is-big-data.html
 
 [3] https://www.master-bigdata.com/ventajas-y-desventajas-big-data/
+
+[4] https://www.icemd.com/digital-knowledge/articulos/apache-spark-introduccion-que-es-y-como-funciona/
