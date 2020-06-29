@@ -38,9 +38,9 @@ Consta de 3 pasos que abren paso a nuevas oportunidades, las cuales son:
 
 2. __Gestionar__: el Big Data requiere almacenamiento y para lo cual se puede usar la nube y on premises. Sin embargo en la actualidad las personas usan mas la nube por el simple echo de ser compatible con los requisitos tecnológicos actuales y además porque le permite incorporar recursos a medida que los vaya necesitando.
 
-3. __Analizar__: permite realizar un análisis visual de los diversos conjuntos de datos y además seguirlos explorando para realizar nuevos descubrimientos     
+3. __Analizar__: permite realizar un análisis visual de los diversos conjuntos de datos y además seguirlos explorando para realizar nuevos descubrimientos.     
 
-## Las 3 V de Big Data
+## Las 3 _V_ de Big Data
 
 * __Volumen__: debido a que tiene que tratar con grandes volúmenes de datos no estructurados y de baja densidad como por ejemplo los datos de twitter, en donde para algunas organizaciones podría representar decenas de terabytes de datos.
 
