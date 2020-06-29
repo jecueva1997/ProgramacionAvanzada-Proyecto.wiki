@@ -18,6 +18,11 @@
 
 
 # Big Data
+<p align="center">
+  <br>
+  <img src="https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/Apache-Spark.jpg">
+  <br>
+</p>
 
 ## Definición
 
@@ -58,6 +63,11 @@ Consta de 3 pasos que abren paso a nuevas oportunidades, las cuales son:
 * Ciberseguridad y la política de seguridad de datos.
 
 # Apache Spark
+<p align="center">
+  <br>
+  <img src="https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/Apache-Spark.jpg">
+  <br>
+</p>
 
 ## Definición
 Es un framework de programación que sirve para el procesamiento de datos distribuidos, diseñado para ser rápido y de propósito general, que garantizara una gran flexibilidad e interconexión con otros módulos de Apache. La parte de esencia de spark consta de diferentes APIs y módulos que se ha utilizado en todas la etapas de ciclo de vida del dato, en la que se puede incluir desde el soporte para el análisis interactivo de datos con SQL.[4]
