@@ -95,6 +95,51 @@ Es un motor de procesamiento distribuido responsable de distribuir y monitorizar
 
 * __Spark Graph__: permite el procesamiento e interacción con grafos. 
 
+## Catalyst
+
+Spark SQL fue diseñado con un optimizador llamado Catalyst basado en la programación funcional de Scala. Sus dos propósitos principales son: primero, añadir nuevas técnicas de optimización para resolver algunos problemas con “big data” y segundo, permitir a los desarrolladores ampliar y personalizarnm las funciones del optimizador.[8]
+
+### Componentes Catalyst
+
+* __Trees__: El tipo de datos principal en Catalyst son los tree. Cada tree está compuesto por nodes, y cada node tiene un nodetype y cero o más hijos. Estos objetos son inmutables y pueden ser manipulados con lenguaje funcional.
+
+* __Rules__: El método de transformación aplica la función pattern matching recursivamente en todos los nodos del tree transformando cada patrón al resultado.  
+
+## Catalyst en Spark SQL
+
+Catalyst en Spark ofrece una optimización basada en reglas y basada en costes. La optimización basada en reglas indica cómo ejecutar la consulta a partir de un conjunto de reglas definidas. Mientras tanto, la optimización basada en costes genera múltiples planes de ejecución y los compara para elegir el de menor coste.
+
+### Fases
+
+* __Fases__: se empieza con una relación a ser procesada que puede ser de dos formas.  Una forma seria desde un AST (abstract syntax tree) retornado por un parseador SQL, y por otra otra parte a partir de un objeto DataFrame de la API de Spark SQL.
+
+* __Plan lógico de optimización__: en esta fase se aplica la optimización basada en reglas al plan lógico. Es posible añadir nuevas reglas de forma sencilla.
+
+* __Plan físico__: se toma el plan lógico y genera uno o más planes físicos usando los operadores físicos que coinciden con el motor de ejecución de Spark. El plan a ejecutarse se selecciona usando el modelo basado en costes
+
+* __Generación de código__: es la fase final de la optimización de Spark SQL. Para ejecutar en cada máquina, es necesario la generación de código Java bytecode.
+
+
+# EDA
+
+Es un método de análisis de los conjuntos de datos para resumir sus principales características. El EDA se utiliza para ver lo que los datos pueden decirnos antes de la tarea de modelación. No es fácil mirar una columna de números o una hoja de cálculo y determinar las características importantes de los datos. Puede ser una labor tediosa, larga y no sencilla la de derivar conocimientos observando números sencillos. Por lo tanto se han ideado técnicas de análisis exploratorio de datos como ayuda en esta situación.[6]
+
+## Métodos para realizar análisis exploratorio de datos
+
+* __Datos univariantes (Univariate data)__: este tipo de datos consta de una sola variable, el análisis de datos univariantes es, la forma más simple de análisis, ya que la información trata solo con una cantidad que cambia, el objetivo principal es describir los datos y encontrar los patrones que existen dentro de ellos.
+
+* __Datos bivariados (Bivariate data)__: este tipo de datos involucra dos variables diferentes, el análisis de este tipo de datos se ocupa de causas y relaciones y el análisis se realiza para descubrir la relación entre las dos variables. 
+
+* __Datos multivariados (Multivariate data)__: este tipo de datos involucran tres o más variables, se clasifican en multivariados. Es similar al bivariado pero contiene más de una variable dependiente. Las formas de realizar el análisis de estos datos dependen de los objetivos a alcanzar. Algunas de las técnicas son análisis de regresión, análisis factorial o análisis de varianza multivariante (MANOVA)
+
+## Tipos de variables
+
+* __Variables cualitativas__: describen cualidades o atributos, ejemplo el color de pelo.
+
+* __Variables cuantitativas discretas__: toman un numero pequeño de valores, normalmente enteros por ejemplo el número de hijos.
+
+* __Variables cuantitativas continuas__: toman valores en un intervalo por ejemplo el tiempo hasta que llega un autobús. 
+
 
 ### Referencias
 [1] https://www.masterbigdataucm.com/que-es-big-data/
@@ -106,3 +151,7 @@ Es un motor de procesamiento distribuido responsable de distribuir y monitorizar
 [4] https://www.icemd.com/digital-knowledge/articulos/apache-spark-introduccion-que-es-y-como-funciona/
 
 [5] https://openwebinars.net/blog/que-es-apache-spark/
+
+[6] https://unipython.com/que-es-el-analisis-exploratorio-de-datos/
+
+
