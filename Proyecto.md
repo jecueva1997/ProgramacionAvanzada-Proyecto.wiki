@@ -97,6 +97,12 @@ Es un motor de procesamiento distribuido responsable de distribuir y monitorizar
 
 ## Catalyst
 
+<p align="center">
+  <br>
+  <img src="https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/Arquitectura-Spark-SQL.png">
+  <br>
+</p>
+
 Spark SQL fue diseñado con un optimizador llamado Catalyst basado en la programación funcional de Scala. Sus dos propósitos principales son: primero, añadir nuevas técnicas de optimización para resolver algunos problemas con “big data” y segundo, permitir a los desarrolladores ampliar y personalizarnm las funciones del optimizador.[8]
 
 ### Componentes Catalyst
@@ -121,6 +127,12 @@ Catalyst en Spark ofrece una optimización basada en reglas y basada en costes. 
 
 
 # EDA
+
+<p align="center">
+  <br>
+  <img src="https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/grafpython.jpg">
+  <br>
+</p>
 
 Es un método de análisis de los conjuntos de datos para resumir sus principales características. El EDA se utiliza para ver lo que los datos pueden decirnos antes de la tarea de modelación. No es fácil mirar una columna de números o una hoja de cálculo y determinar las características importantes de los datos. Puede ser una labor tediosa, larga y no sencilla la de derivar conocimientos observando números sencillos. Por lo tanto se han ideado técnicas de análisis exploratorio de datos como ayuda en esta situación.[6]
 
