@@ -124,6 +124,10 @@ Catalyst en Spark ofrece una optimización basada en reglas y basada en costes. 
 
 Es un método de análisis de los conjuntos de datos para resumir sus principales características. El EDA se utiliza para ver lo que los datos pueden decirnos antes de la tarea de modelación. No es fácil mirar una columna de números o una hoja de cálculo y determinar las características importantes de los datos. Puede ser una labor tediosa, larga y no sencilla la de derivar conocimientos observando números sencillos. Por lo tanto se han ideado técnicas de análisis exploratorio de datos como ayuda en esta situación.[6]
 
+El análisis exploratorio de datos (EDA) pueden ayudar a evaluar que datos podrían ser útiles y revelan las características a un desconocidas de dicho nuevo conjunto de datos, incluidos los requisitos de calidad y transformación de datos antes de que se pueda utilizar el análisis de datos. Antes de usar un conjunto de datos con cualquier algoritmo, es esencial comprender como se ven los datos y cuales son los casos limite y la distribución de cada atributo. [7]
+
+EDA puede traducirse en un paso de limpieza posterior en restricciones o reglas que luego se aplican, la mayor parte proporciona estadísticas resumidas para cada atributo de forma independiente. 
+
 ## Métodos para realizar análisis exploratorio de datos
 
 * __Datos univariantes (Univariate data)__: este tipo de datos consta de una sola variable, el análisis de datos univariantes es, la forma más simple de análisis, ya que la información trata solo con una cantidad que cambia, el objetivo principal es describir los datos y encontrar los patrones que existen dentro de ellos.
@@ -154,6 +158,12 @@ Es un método de análisis de los conjuntos de datos para resumir sus principale
 
 * Mejora la capacidad de buscar los datos.
 
+## DataFrame
+
+Es una coleccion distribuida de datos organizados en columnas con nombres, es conceptual mente equivalente a una tabla en una base de datos relacional, pero con optimizaciones mas completas. Los marcos de datos se puede construir a partir de una amplia gama de fuentes como: archivos de datos estructurados, tablas en Hive, bases de datos externas o RDD existentes.
+
+Los datos de almacenan en RDD (con esquema), lo que significa que también puede procesar los marcos de datos con las API RDD originales, así como algoritmos y utilidades en MLLib. Una de las funciones útiles para Spark DataFrames es el método de descripción que devuelve estadísticas en resumen para columnas solo numéricas en el marco de datos de origen, los resultados proporcionan información sobre los datos faltantes y el tipo de rango de datos.
+
 ### Referencias
 [1] https://www.masterbigdataucm.com/que-es-big-data/
 
@@ -166,5 +176,7 @@ Es un método de análisis de los conjuntos de datos para resumir sus principale
 [5] https://openwebinars.net/blog/que-es-apache-spark/
 
 [6] https://unipython.com/que-es-el-analisis-exploratorio-de-datos/
+
+[7] http://www.bigdatareflections.net/blog/?p=111
 
 
