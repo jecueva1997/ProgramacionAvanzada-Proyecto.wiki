@@ -140,6 +140,19 @@ Es un método de análisis de los conjuntos de datos para resumir sus principale
 
 * __Variables cuantitativas continuas__: toman valores en un intervalo por ejemplo el tiempo hasta que llega un autobús. 
 
+## Ventajas del EDA
+
+* Averiguar los tipos de datos antes de usarlos.
+
+* Obtener métricas de calidad de datos.
+
+* Obtener una evaluación temprana de las dificultades para crear reglas comerciales.
+
+* Descubrir patrones de valor y distribuciones.
+
+* Comprender los desafíos de datos lo mas pronto posible para evitar demoras.
+
+* Mejora la capacidad de buscar los datos.
 
 ### Referencias
 [1] https://www.masterbigdataucm.com/que-es-big-data/
