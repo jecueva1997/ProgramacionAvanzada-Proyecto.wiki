@@ -2,5 +2,6 @@ En el siguiente documento se dará a explicar cada una de las sentencias a utili
 
 ## Estructura del esquema a utilizar en el DataFrame
 
-
-
+<form name="formulario" method="post" action="/send.php">
+  <input type="text" name="objeto1" value="camion azul" spellcheck="true" />
+</form>
