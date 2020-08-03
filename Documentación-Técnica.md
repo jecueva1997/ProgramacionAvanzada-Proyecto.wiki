@@ -405,48 +405,48 @@ IMAGEN
 
 ### 6.En que ocupación gana el máximo el hombre y la mujer de las 2 etnias en cada área
 
-Con la ayuda de la consulta realizada en la pregunta anterior y con los data obtenidos en la pregunta cuatro con respecto a las etnias mestizos, se procede a mostrar en que ocupación ganan el máximo los hombres y mujeres de cada área, y para esto usamos la función `.select()` en donde se menciona la columna `grupo_ocupacion` y la función `.where()` la cual contiene la columna de `ingreso_laboral` en donde los mestizos están ganando esos ingresos. Pero como solo se requiere las ocupaciones no es necesario que se repitan en la misma consulta y para esto se aplica un `.distinct`.
+Con la ayuda de la consulta realizada en la pregunta anterior y con la de la pregunta cuatro con respecto a las etnias mestizos, se procede a mostrar en que ocupación ganan el máximo los hombres y mujeres de cada área, y para esto usamos la función `.select()` en donde se menciona la columna `grupo_ocupacion` y la función `.where()` la cual contiene la columna de `ingreso_laboral`, en donde los mestizos están ganando esos ingresos, ademas esta contiene la columna `genero` en donde por cada area se especifica si queremos sacar de los hombres o mujeres y por ultimo contiene la columna `area` para especificar si queremos que saque del area rural o urbana. Pero como solo se requiere las ocupaciones no es necesario que se repitan en la misma consulta y para esto se aplica un `.distinct`.
 
 ```scala
-dataMestizosU_H.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Urbana")).where($"ingreso_laboral" === "2784").distinct.show(false)
-dataMestizosU_M.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Urbana")).where($"ingreso_laboral" === "2790").distinct.show(false)
-dataMestizosR_H.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Rural")).where($"ingreso_laboral" === "2783").distinct.show(false)
-dataMestizosR_M.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Rural")).where($"ingreso_laboral" === "2766").distinct.show(false)
+dataEtniaMas1.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Urbana")).where($"genero" === "1 - Hombre" && $"area" === "1 - Urbana" && $"ingreso_laboral" === "2784").distinct.show(false)
+dataEtniaMas1.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Urbana")).where($"genero" === "2 - Mujer" && $"area" === "1 - Urbana" && $"ingreso_laboral" === "2790").distinct.show(false)
+dataEtniaMas1.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Rural")).where($"genero" === "1 - Hombre" && $"area" === "2 - Rural" && $"ingreso_laboral" === "2783").distinct.show(false)
+dataEtniaMas1.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Rural")).where($"genero" === "2 - Mujer" && $"area" === "2 - Rural" && $"ingreso_laboral" === "2766").distinct.show(false)
 ```
 
 Para la obtención de la ocupación en donde están ganando el máximo los hombres y mujeres indígenas de cada área, se realiza la misma operación que se hizo para los mestizos, pero aquí los `.where()` contienen los ingresos máximos de los indígenas y los datas pertenecen a estos mismos.
 
 ```scala
-dataIndigenasU_H.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Urbana")).where($"ingreso_laboral" === "2764").distinct.show(false)
-dataIndigenasU_M.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Urbana")).where($"ingreso_laboral" === "2780").distinct.show(false)
-dataIndigenasR_H.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Rural")).where($"ingreso_laboral" === "2790").distinct.show(false)
-dataIndigenasR_M.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Rural")).where($"ingreso_laboral" === "2741").distinct.show(false)
+dataEtniaMas2.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Urbana")).where($"genero" === "1 - Hombre" && $"area" === "1 - Urbana" && $"ingreso_laboral" === "2764").distinct.show(false)
+dataEtniaMas2.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Urbana")).where($"genero" === "2 - Mujer" && $"area" === "1 - Urbana" && $"ingreso_laboral" === "2780").distinct.show(false)
+dataEtniaMas2.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Rural")).where($"genero" === "1 - Hombre" && $"area" === "2 - Rural" && $"ingreso_laboral" === "2790").distinct.show(false)
+dataEtniaMas2.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Rural")).where($"genero" === "2 - Mujer" && $"area" === "2 - Rural" && $"ingreso_laboral" === "2741").distinct.show(false)
 ```
 
 ### 7.En que rama de actividad se encuentran ganando el ingreso máximo los hombres y mujeres de las 2 etnias trabajadas dentro de cada área
 
-Ahora que ya sabemos en que ocupación están ganando el máximo los hombres y mujeres de cada área de la etnia mestizos. Se procede a consultar la rama de actividad en donde se encuentran ganando ese ingreso, y aquí de la misma forma que la anterior pregunta nos ayudamos de un `.select()` que apunta a `rama_actividad` y del `.where()` al cual ya le añadimos la columna `grupo_ocupacion` aparte del `ingreso_laboral` máximo.
+Ahora que ya sabemos en que ocupación están ganando el máximo los hombres y mujeres de cada área de la etnia mestizos. Se procede a consultar la rama de actividad en donde se encuentran ganando ese ingreso, y aquí de la misma forma que la anterior pregunta nos ayudamos de un `.select()` que apunta a `rama_actividad` y del `.where()` al cual ya le añadimos la columna `grupo_ocupacion` aparte del `ingreso_laboral` máximo, `genero` y `area`.
 
 ```scala
-dataMestizosU_H.select($"rama_actividad".as("Actividad de Hombres del area Urbana")).where($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2784").show(false)
+dataEtniaMas1.select($"rama_actividad".as("Actividad de Hombres del area Urbana")).where($"genero" === "1 - Hombre" && $"area" === "1 - Urbana" && $"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2784").show(false)
 
-dataMestizosU_M.select($"rama_actividad".as("Actividad de Mujeres del area Urbana")).where(($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" || $"grupo_ocupacion" === "03 - Técnicos y profesionales de nivel medio") && $"ingreso_laboral" === "2790").show(false)
+dataEtniaMas1.select($"rama_actividad".as("Actividad de Mujeres del area Urbana")).where($"genero" === "2 - Mujer" && $"area" === "1 - Urbana" && ($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" || $"grupo_ocupacion" === "03 - Técnicos y profesionales de nivel medio") && $"ingreso_laboral" === "2790").show(false)
 
-dataMestizosR_H.select($"rama_actividad".as("Actividad de Hombres del area Rural")).where($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2783").show(false)
+dataEtniaMas1.select($"rama_actividad".as("Actividad de Hombres del area Rural")).where($"genero" === "1 - Hombre" && $"area" === "2 - Rural" && $"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2783").show(false)
 
-dataMestizosR_M.select($"rama_actividad".as("Actividad de Mujeres del area Rural")).where($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2766").show(false)
+dataEtniaMas1.select($"rama_actividad".as("Actividad de Mujeres del area Rural")).where($"genero" === "2 - Mujer" && $"area" === "2 - Rural" && $"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2766").show(false)
 ```
 
 Se procede a realizar lo mismo que la anterior consulta realizada para los mestizos pero dándole en el `.where`()` los datos obtenidos para los indígenas con respecto al `ingreso_laboral` máximo y el `grupo_ocupacion` que más ejercen.
 
 ```scala
-dataIndigenasU_H.select($"rama_actividad".as("Actividad de Hombres del area Urbana")).where($"grupo_ocupacion" === "05 - Trabajad. de los servicios y comerciantes" && $"ingreso_laboral" === "2764").show(false)
+dataEtniaMas2.select($"rama_actividad".as("Actividad de Hombres del area Urbana")).where($"genero" === "1 - Hombre" && $"area" === "1 - Urbana" && $"grupo_ocupacion" === "05 - Trabajad. de los servicios y comerciantes" && $"ingreso_laboral" === "2764").show(false)
 
-dataIndigenasU_M.select($"rama_actividad".as("Actividad de Mujeres del area Urbana")).where($"grupo_ocupacion" === "05 - Trabajad. de los servicios y comerciantes" && $"ingreso_laboral" === "2780").show(false)
+dataEtniaMas2.select($"rama_actividad".as("Actividad de Mujeres del area Urbana")).where($"genero" === "2 - Mujer" && $"area" === "1 - Urbana" && $"grupo_ocupacion" === "05 - Trabajad. de los servicios y comerciantes" && $"ingreso_laboral" === "2780").show(false)
 
-dataIndigenasR_H.select($"rama_actividad".as("Actividad de Hombres del area Rural")).where($"grupo_ocupacion" === "01 - Personal direct./admin. pública y empresas" && $"ingreso_laboral" === "2790").show(false)
+dataEtniaMas2.select($"rama_actividad".as("Actividad de Hombres del area Rural")).where($"genero" === "1 - Hombre" && $"area" === "2 - Rural" && $"grupo_ocupacion" === "01 - Personal direct./admin. pública y empresas" && $"ingreso_laboral" === "2790").show(false)
 
-dataIndigenasR_M.select($"rama_actividad".as("Actividad de Mujeres del area Rural")).where($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2741").show(false)
+dataEtniaMas2.select($"rama_actividad".as("Actividad de Mujeres del area Rural")).where($"genero" === "2 - Mujer" && $"area" === "2 - Rural" && $"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2741").show(false)
 ```
 
 ### 8.Cuántos mestizos e indígenas ganan por encima de la media
