@@ -178,15 +178,20 @@ spark.sql("""
 """).summary().show
 ```
 
-Ahora que se ha confirmado que la nueva data no tiene datos outliers se procede a realizar el análisis respectivo de los datos, en donde con la ayuda de una consulta SQL con la previa vista temporal ya echa. Se realiza un `SELECT` de la columna `etnia` y un `COUNT` para contar cuantos datos hay en cada etnia y para esto nos ayudamos de la función `GROUP BY`la cual permite agrupar los datos y para terminar la consulta se realiza un `ORDER BY` para ordenar los datos por la etnia con la intención de saber que etnias son en donde mas se ha encuestado y se procede a presentar con el `.show` los resultados.
+Ahora que se ha confirmado que la nueva data no tiene datos outliers se procede a realizar el análisis respectivo de los datos, en donde con la ayuda de una consulta SQL con la previa vista temporal ya echa. Se realiza un `SELECT` de la columna `etnia` y un `COUNT` para contar cuantos datos hay en cada etnia y para esto nos ayudamos de la función `GROUP BY`la cual permite agrupar los datos y para terminar la consulta se realiza un `ORDER BY` para ordenar los datos por la etnia con la intención de saber que etnias son en donde mas se ha encuestado; se procede a presentar con el `.show` los resultados y con un `display()` para mejorar la visualización se presenta de manera gráfica.
 
 ```scala
-spark.sql("""
+val dataEtnias = spark.sql("""
   SELECT etnia, COUNT(*) total
   FROM AnalisisSQL5
   GROUP BY etnia
   ORDER BY COUNT(*) DESC
-""").show
+""")
+dataEtnias.show
+```
+
+```scala
+display(dataEtnias)
 ```
 
 "imagen etnia"
