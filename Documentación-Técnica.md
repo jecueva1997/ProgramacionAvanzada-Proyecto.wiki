@@ -163,9 +163,9 @@ A continuación se guarda en una variable `newDataSinOutliers` solamente los dat
 val newDataSinOutliers = newData.where($"ingreso_laboral" > limInferior && $"ingreso_laboral" < limSuperior)
 ```
 
-# Documentación de código trabajado en Databricks
+# Análisis del data sin Outliers
 
-Con la ayuda de una consulta SQL y generando una vista temporal del nuevo data `newData` para proceder a hacer un `SELECT` de la columna `ingreso_laboral` y un `FROM` de la vista temporal creada para luego con un `.summary()` para revisar de que los valores obtenidos sean reales.
+Con la ayuda de una consulta SQL y generando una vista temporal del nuevo data `newDataSinOutliers` se procede a realizar en la consulta un `SELECT` de la columna `ingreso_laboral` y un `FROM` de la vista temporal creada para luego con un `.summary()` revisar que los valores obtenidos no se encuentren exagerados.
 
 ```scala
 newDataSinOutliers.createOrReplaceTempView("AnalisisSQL5")
@@ -175,7 +175,7 @@ spark.sql("""
 """).summary().show
 ```
 
-Teniendo en cuenta que la data ya no tiene datos outliers para proceder con el análisis propuesto se procede a realizar una consulta SQL con la previa vista temporal ya echa. Se realiza un `SELECT` de la columna `etnia` y un `COUNT` de la misma para saber cuales son las etnias mas nombradas en la data. Para una mejor vista de los datos se procede a realizar un `GROUP BY` de la columna `etnia` para luego aplicar un `ORDER BY COUNT(*) DESC` para que se muestren ordenados las etnias desde la más nombrada a la menor.
+Ahora que se ha confirmado que la nueva data no tiene datos outliers se procede a realizar el análisis respectivo de los datos, en donde con la ayuda de una consulta SQL con la previa vista temporal ya echa. Se realiza un `SELECT` de la columna `etnia` y un `COUNT` para contar cuantos datos hay en cada etnia y para esto nos ayudamos de la función `GROUP BY`la cual permite agrupar los datos y para terminar la consulta se realiza un `ORDER BY` para ordenar los datos por la etnia con la intención de saber que etnias son en donde mas se ha encuestado y se procede a presentar con el `.show` los resultados.
 
 ```scala
 spark.sql("""
@@ -190,25 +190,33 @@ spark.sql("""
 
 ### 1.Cuantos son los hombres y mujeres que hay en cada una de las 2 primeras etnias mas nombradas en cada año
 
-En la consulta previa de SQL ya se sabe el orden de las etnias mas nombradas y para el análisis se necesita de las 2 primeras que llegan a ser la **Mestiza** e **Indígena**. Se procede a guardar en 2 variables diferentes cada una de las etnias ya mencionadas con la ayuda de un `.where()`que hace referencia a la columna `etnia` y con la ayuda del **===** se establece si es que pertenece ya sea a `$"etnia" === "6 - Mestizo"` o `$"etnia" === "1 - Indígena"` para guardar en su respectiva variable.
+En la consulta previa de SQL ya se sabe cuales son las etnias mas nombradas y para el análisis se necesita las 2 primeras que llegan a ser la **Mestiza** e **Indígena**. Se procede a guardar en 2 variables diferentes cada una de las etnias ya mencionadas, en la variable `dataEtniaMas1` los datos de mestizos y en la variable `dataEtniaMas2`los datos de los indígenas y con la ayuda de un `.where()`que hace referencia a la columna `etnia` y con la ayuda del **===** se establece si es que pertenece ya sea a `$"etnia" === "6 - Mestizo"` o `$"etnia" === "1 - Indígena"` para guardar en su respectiva variable solamente los datos que les pertenecen a cada una. 
  
 ```scala
 val dataEtniaMas1 = newDataSinOutliers.where($"etnia" === "6 - Mestizo")
 val dataEtniaMas2 = newDataSinOutliers.where($"etnia" === "1 - Indígena")
 ```
 
-Para proceder con la consulta en una variable `dataGeneroMestizos` se realiza un `.pivot()` de la columna `genero` para que saque los únicos valores que contenga además se realiza un `groupBy()`y un `orderBy()` de la columna `anio` para que agrupe y ordene mediante un `.count()` de la data "Mestizos"
+Para proceder con la consulta en una variable `dataGeneroMestizos` se realiza un `.pivot()` del data `dataEtniaMas1`en la columna `genero` para que saque los únicos valores que contenga, además se realiza un `groupBy()`y un `orderBy()` de la columna `anio` para que agrupe y ordene mediante un `.count()` los datos de los mestizos.
 
 ```scala
 val dataGeneroMestizos = dataEtniaMas1.groupBy("anio").pivot("genero").count().orderBy("anio")
 ```
-Teniendo en cuenta la anterior consulta se procede a guardar dentro de la variable `dataGeneroIndigenas` la misma consulta anteriormente generada pero para la data de los "Indígenas"
+Teniendo en cuenta la anterior consulta se procede a guardar dentro de la variable `dataGeneroIndigenas` la misma consulta anteriormente generada pero esta vez para la data de los "Indígenas" llamada `dataEtniaMas2`.
 
 ```scala
 val dataGeneroIndigenas = dataEtniaMas2.groupBy("anio").pivot("genero").count().orderBy("anio")
 ```
 
-Para lo siguiente, con las consultas resueltas se procede a realizar en algunos casos el uso de la función `display()` para la visualización en gráficas.
+Para terminar de responder esta pregunta y mostrar de una mejor manera los valores obtenidos se usa la función `display()` con la finalidad de que nos muestre gráficamente los datos.
+
+```scala
+display(dataGeneroMestizos)
+```
+
+```scala
+display(dataGeneroIndigenas)
+```
 
 ### 2.Cuantos hombres y mujeres hay en el área urbana y rural de cada una de las 2 etnias. 
 
@@ -223,7 +231,7 @@ spark.sql("""
 
 "imagen area"
 
-Con respecto a la anterior consulta SQL y como se puede visualizar en la imagen se procede a responder lo que dice la pregunta con un `.pivot()` de la columna `genero`, en este caso un `groupBy()` y un `.orderBy()` de la columna `area` para que agrupe y ordene por esta en los que se refiere a los "Mestizos".
+Con respecto a la anterior consulta SQL y como se puede visualizar en la imagen se procede a responder lo que dice la pregunta con un `.pivot()` de la columna `genero`, en este caso un `.groupBy()` y un `.orderBy()` de la columna `area` para que agrupe y ordene por esta en los que se refiere a los "Mestizos".
 
 ```scala
 val dataAreaMestizos = dataEtniaMas1.groupBy("area").pivot("genero").count().orderBy("area")
@@ -234,33 +242,266 @@ Para seguir contestando la pregunta mencionada se procede a realizar lo mismo qu
 ```scala
 val dataAreaIndigenas = dataEtniaMas2.groupBy("area").pivot("genero").count().orderBy("area")
 ```
+Y de la misma forma que la anterior consulta para una mejor visualización se utiliza la función `display()` para mostrar los datos de los mestizos e indígenas.
+
+```scala
+display(dataAreaMestizos)
+```
+
+```scala
+display(dataAreaIndigenas)
+```
 
 ### 3.Cual es el valor promedio de ingreso que ganan los hombres y mujeres del área urbana y rural de cada una de las 2 etnias mas nombradas
 
-Con la data de los "Mestizos" y para conocer el promedio de ingreso se realiza lo mismo que se a estado utilizando un `.pivote()`, `groupBy`, `orderBy()` pero en este caso se realiza un `.avg()` a la columna `ingreso_laboral` para que se muestre después el promedio de hombres y mujeres de esta.  
+Con la data de los "Mestizos" `dataEtniaMas1` y para conocer el promedio de ingreso que tienen se realiza lo mismo que se a estado utilizando un `.pivote()` de la columna `genero`, un `groupBy`y `orderBy()` de la columna `area` para agrupar y ordenar los datos por esta columna, pero en este caso se realiza un `.avg()` a la columna `ingreso_laboral` para que se muestre el promedio del ingreso de los hombres y mujeres.  
 
 ```scala
 val dataIngresoAvgMestizos = dataEtniaMas1.groupBy("area").pivot("genero").avg("ingreso_laboral").orderBy("area")
 ```
-Continuando con la respuesta a la pregunta se realiza lo mismo que la anterior consulta pero esta vez que apunte a la data de los "Indígenas"
+Continuando con la respuesta a la pregunta se realiza lo mismo que la anterior consulta pero esta vez que apunte a la data de los "Indígenas" `dataEtniaMas2``.
 
 ```scala
 val dataIngresoAvgIndigenas = dataEtniaMas2.groupBy("area").pivot("genero").avg("ingreso_laboral").orderBy("area")
 ```
+Y de la misma forma para mostrar de mejor manera los datos y saber si los hombres o mujeres tienen un promedio de ingreso mayor en cada área se hace uso del `display()`.
+
+```scala
+display(dataIngresoAvgMestizos)
+```
+
+```scala
+display(dataIngresoAvgIndigenas)
+```
 
 ### 4.Cual es la ocupación mas nombrada entre los hombres y mujeres de las 2 etnias en el área urbana y rural
 
+Se realiza una consulta SQL aparte para los hombres y mujeres de cada área de la etnia **mestizos**, en donde la vista temporal esta realizada a `dataEtniaMas1`. Para la consulta con la ayuda de un `SELECT` se hace el llamado a la columna grupo_ocupacion y se realiza un `COUNT` que con la ayuda del `GROUP BY` va a ir contando en cada ocupación cuantos datos hay, el `FROM` apunta a la vista creada, ademas se le añade un `WHERE` con las condiciones a tener en cuenta, en este primer caso genero debe ser igual a `1 - Hombre` y el área `1 - Urbana` y por ultimo realizamos un `ORDER BY ` para que nos presente las ocupaciones de mayor a menor. Lo mismo se realiza para las mujeres del área urbana solo que aquí el genero es igual a `2 - Mujer`. Ya teniendo esta dos consultas para realizar el del área rural, vasta con realizar el mismo código pero cambiando en el `WHERE` el área a `2 - Rural`.
 
-  
+```scala
+dataEtniaMas1.createOrReplaceTempView("ocupacioMestizosSQL")
+val dataOcupacionMestizosU_H = spark.sql("""
+  SELECT grupo_ocupacion , COUNT(*) as total
+  FROM ocupacioMestizosSQL
+  WHERE genero = '1 - Hombre'
+    AND area = '1 - Urbana'
+  GROUP BY grupo_ocupacion
+  ORDER BY COUNT(*) DESC
+""")
+
+val dataOcupacionMestizosU_M = spark.sql("""
+  SELECT grupo_ocupacion , COUNT(*) as total
+  FROM ocupacioMestizosSQL
+  WHERE genero = '2 - Mujer'
+    AND area = '1 - Urbana'
+  GROUP BY grupo_ocupacion
+  ORDER BY COUNT(*) DESC
+""")
+
+val  dataOcupacionMestizosR_H = spark.sql("""
+  SELECT grupo_ocupacion , COUNT(*) as total
+  FROM ocupacioMestizosSQL
+  WHERE genero = '1 - Hombre'
+    AND area = '2 - Rural'
+  GROUP BY grupo_ocupacion
+  ORDER BY COUNT(*) DESC
+""")
+
+val  dataOcupacionMestizosR_M = spark.sql("""
+  SELECT grupo_ocupacion , COUNT(*) as total
+  FROM ocupacioMestizosSQL
+  WHERE genero = '2 - Mujer'
+    AND area = '2 - Rural'
+  GROUP BY grupo_ocupacion
+  ORDER BY COUNT(*) DESC
+""")
+
+println("Ocupacion Hombres area Urbana")
+dataOcupacionMestizosU_H.show(false)
+println("Ocupacion Mujeres area Urbana")
+dataOcupacionMestizosU_M.show(false)
+println("Ocupacion Hombres area Rural")
+dataOcupacionMestizosR_H.show(false)
+println("Ocupacion Mujeres area Rural")
+dataOcupacionMestizosR_M.show(false)
+```
+
+A continuación para la parte de los indígenas se realiza las mismas cuatro consultas hechas para los mestizos pero aquí la vista temporal es del data `dataEtniaMas2` y el `FROM` apunta a esta vista nueva.
+
+```scala
+dataEtniaMas2.createOrReplaceTempView("ocupacionIndigenasSQL")
+val dataOcupacionIndigenasU_H = spark.sql("""
+  SELECT grupo_ocupacion , COUNT(*) as total
+  FROM ocupacionIndigenasSQL
+  WHERE genero = '1 - Hombre'
+    AND area = '1 - Urbana'
+  GROUP BY grupo_ocupacion
+  ORDER BY COUNT(*) DESC
+""")
+
+val dataOcupacionIndigenasU_M = spark.sql("""
+  SELECT grupo_ocupacion , COUNT(*) as total
+  FROM ocupacionIndigenasSQL
+  WHERE genero = '2 - Mujer'
+    AND area = '1 - Urbana'
+  GROUP BY grupo_ocupacion
+  ORDER BY COUNT(*) DESC
+""")
+
+val  dataOcupacionIndigenasR_H = spark.sql("""
+  SELECT grupo_ocupacion , COUNT(*) as total
+  FROM ocupacionIndigenasSQL
+  WHERE genero = '1 - Hombre'
+    AND area = '2 - Rural'
+  GROUP BY grupo_ocupacion
+  ORDER BY COUNT(*) DESC
+""")
+
+val  dataOcupacionIndigenasR_M = spark.sql("""
+  SELECT grupo_ocupacion , COUNT(*) as total
+  FROM ocupacionIndigenasSQL
+  WHERE genero = '2 - Mujer'
+    AND area = '2 - Rural'
+  GROUP BY grupo_ocupacion
+  ORDER BY COUNT(*) DESC
+""")
+
+println("Ocupacion Hombres area Urbana")
+dataOcupacionIndigenasU_H.show(false)
+println("Ocupacion Mujeres area Urbana")
+dataOcupacionIndigenasU_M.show(false)
+println("Ocupacion Hombres area Rural")
+dataOcupacionIndigenasR_H.show(false)
+println("Ocupacion Mujeres area Rural")
+dataOcupacionIndigenasR_M.show(false)
+```
+
+### 5.Cuál es el ingreso máximo que ganan los hombres y mujeres de cada etnia seleccionada en el área urbana y rural.
+
+De la data que contiene la información de la etnia mestizos `dataEtniaMas1`, se realiza un `.pivot()` de la columna `genero`, ademas se le aplica un `.max()` para sacar el valor máximo de `ingreso_laboral`, en donde se agrupa con `.groupBy()` y ordena con `.orderBy()` por área. No se saca el mínimo del ingreso ya que como observamos en una de las consultas anteriores este tiene un valor de cero.
+
+```scala
+val dataIngresoMaxMestizos = dataEtniaMas1.groupBy("area").pivot("genero").max("ingreso_laboral").orderBy("area")
+dataIngresoMaxMestizos.show
+```
+
+IMAGEN
+
+Al igual que la consulta anterior, de la data que contiene la información de los indígenas `dataEtniaMas2`, se le aplica las mismas funciones para sacar el máximo que ganan los hombres y mujeres.
+
+```scala
+val dataIngresoMaxIndigenas = dataEtniaMas2.groupBy("area").pivot("genero").max("ingreso_laboral").orderBy("area")
+dataIngresoMaxIndigenas.show
+```
+IMAGEN
+
+### 6.En que ocupación gana el máximo el hombre y la mujer de las 2 etnias en cada área
+
+Con la ayuda de la consulta realizada en la pregunta anterior y con los data obtenidos en la pregunta cuatro con respecto a las etnias mestizos, se procede a mostrar en que ocupación ganan el máximo los hombres y mujeres de cada área, y para esto usamos la función `.select()` en donde se menciona la columna `grupo_ocupacion` y la función `.where()` la cual contiene la columna de `ingreso_laboral` en donde los mestizos están ganando esos ingresos. Pero como solo se requiere las ocupaciones no es necesario que se repitan en la misma consulta y para esto se aplica un `.distinct`.
+
+```scala
+dataMestizosU_H.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Urbana")).where($"ingreso_laboral" === "2784").distinct.show(false)
+dataMestizosU_M.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Urbana")).where($"ingreso_laboral" === "2790").distinct.show(false)
+dataMestizosR_H.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Rural")).where($"ingreso_laboral" === "2783").distinct.show(false)
+dataMestizosR_M.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Rural")).where($"ingreso_laboral" === "2766").distinct.show(false)
+```
+
+Para la obtención de la ocupación en donde están ganando el máximo los hombres y mujeres indígenas de cada área, se realiza la misma operación que se hizo para los mestizos, pero aquí los `.where()` contienen los ingresos máximos de los indígenas y los datas pertenecen a estos mismos.
+
+```scala
+dataIndigenasU_H.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Urbana")).where($"ingreso_laboral" === "2764").distinct.show(false)
+dataIndigenasU_M.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Urbana")).where($"ingreso_laboral" === "2780").distinct.show(false)
+dataIndigenasR_H.select($"grupo_ocupacion".as("Hombres con Ingreso max del area Rural")).where($"ingreso_laboral" === "2790").distinct.show(false)
+dataIndigenasR_M.select($"grupo_ocupacion".as("Mujeres con Ingreso max del area Rural")).where($"ingreso_laboral" === "2741").distinct.show(false)
+```
+
+### 7.En que rama de actividad se encuentran ganando el ingreso máximo los hombres y mujeres de las 2 etnias trabajadas dentro de cada área
+
+Ahora que ya sabemos en que ocupación están ganando el máximo los hombres y mujeres de cada área de la etnia mestizos. Se procede a consultar la rama de actividad en donde se encuentran ganando ese ingreso, y aquí de la misma forma que la anterior pregunta nos ayudamos de un `.select()` que apunta a `rama_actividad` y del `.where()` al cual ya le añadimos la columna `grupo_ocupacion` aparte del `ingreso_laboral` máximo.
+
+```scala
+dataMestizosU_H.select($"rama_actividad".as("Actividad de Hombres del area Urbana")).where($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2784").show(false)
+
+dataMestizosU_M.select($"rama_actividad".as("Actividad de Mujeres del area Urbana")).where(($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" || $"grupo_ocupacion" === "03 - Técnicos y profesionales de nivel medio") && $"ingreso_laboral" === "2790").show(false)
+
+dataMestizosR_H.select($"rama_actividad".as("Actividad de Hombres del area Rural")).where($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2783").show(false)
+
+dataMestizosR_M.select($"rama_actividad".as("Actividad de Mujeres del area Rural")).where($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2766").show(false)
+```
+
+Se procede a realizar lo mismo que la anterior consulta realizada para los mestizos pero dándole en el `.where`()` los datos obtenidos para los indígenas con respecto al `ingreso_laboral` máximo y el `grupo_ocupacion` que más ejercen.
+
+```scala
+dataIndigenasU_H.select($"rama_actividad".as("Actividad de Hombres del area Urbana")).where($"grupo_ocupacion" === "05 - Trabajad. de los servicios y comerciantes" && $"ingreso_laboral" === "2764").show(false)
+
+dataIndigenasU_M.select($"rama_actividad".as("Actividad de Mujeres del area Urbana")).where($"grupo_ocupacion" === "05 - Trabajad. de los servicios y comerciantes" && $"ingreso_laboral" === "2780").show(false)
+
+dataIndigenasR_H.select($"rama_actividad".as("Actividad de Hombres del area Rural")).where($"grupo_ocupacion" === "01 - Personal direct./admin. pública y empresas" && $"ingreso_laboral" === "2790").show(false)
+
+dataIndigenasR_M.select($"rama_actividad".as("Actividad de Mujeres del area Rural")).where($"grupo_ocupacion" === "02 - Profesionales científicos e intelectuales" && $"ingreso_laboral" === "2741").show(false)
+```
+
+### 8.Cuántos mestizos e indígenas ganan por encima de la media
+
+Dentro de una consulta SQL en donde la vista temporal es del `dataEtniaMas1`, se procede a sacar con la ayuda de un `SELECT` la media o promedio de la columna `ingreso_laboral` de los mestizos, en donde el `FROM` apunta a la vista creada.
+
+```scala
+spark.sql("""
+  SELECT AVG(ingreso_laboral)
+  FROM ocupacioMestizosSQL
+""").show
+```
+
+Una vez obtenido el promedio del ingreso de los mestizos se procede a guardar en una variable `dataMesMedia` todos los datos en donde con la ayuda de un `.where()` se especifica que solo escoja a aquellos que ganan por encima de la media.
+
+```scala
+val dataMesMedia = dataEtniaMas1.where($"ingreso_laboral" > "473.0471361714346")
+println(dataMesMedia.count)
+```
+
+Para sacar la media del ingreso que ganan los indígenas, se realiza la misma consulta SQL hecha para los mestizos pero la visa apunta a `dataEtniaMas2` y el `FROM` a esta vista creada.
+
+```scala
+spark.sql("""
+  SELECT AVG(ingreso_laboral)
+  FROM ocupacionIndigenasSQL
+""").show
+```
+
+Una vez obtenida la media, se guarda en una variable `dataIndiMedia` aquellos datos en donde los indígenas estén ganando por encima del promedio y para esto le especificamos dentro del `.where()` que `ingreso_laboral` debe ser mayor a la media.
+
+```scala
+val dataIndiMedia = dataEtniaMas1.where($"ingreso_laboral" > "289.2507961613269")
+println(dataIndiMedia.count)
+```
+
+### 9.De acuerdo a la pregunta anterior por cada año muestre cuantos son hombres y mujeres.
+
+Como se puede observar en la pregunta anterior se guardo en un data `dataMesMedia` a aquellos de la etnia mestizos que ganan por encima de la media. 
+
+Teniendo eso en cuenta se procede a realizar un `pivot()` de `genero`, un `.count()` para contar los datos por año en donde ademas se realiza un `.groupBy()` y un `.orderBy()` de `anio`, para que los datos se agrupen y ordenen por esta columna. Y para culminar esta información se guarda en una variable `dataMediaF1` y se presenta gráficamente los datos con la ayuda del `display()`.
+
+```scala
+val dataMediaF1 = dataMesMedia.groupBy("anio").pivot("genero").count().orderBy("anio")
+dataMediaF1.show
+```
+
+```scala
+display(dataMediaF1)
+```
+
+Se realiza lo mismo que la consulta anterior pero aquí se escogen los datos relacionados con los indígenas , es decir, del data `dataIndiMedia` y de la misma forma con `display()` se presentan los datos gráficamente. 
+
+```scala
+val dataMediaF2 = dataIndiMedia.groupBy("anio").pivot("genero").count().orderBy("anio")
+dataMediaF2.show
+```
+
+```scala
+display(dataMediaF2)
+```
+
+
+
 
  
-
-
-
-
-
-
-
-
-
-
