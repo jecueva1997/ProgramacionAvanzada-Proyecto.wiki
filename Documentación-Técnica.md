@@ -71,7 +71,7 @@ spark.sql("""
 """).show(4)
 ```
 
-"imgen ingreso_laboral"
+![](https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/ingreso_laboral.jpeg)
 
 Como podemos observar en la consulta, si existen datos nulos por lo que se procede a eliminar todas las filas del data en donde `ingreso_laboral` sea nulo. Para esto se crea una variable que guardará un nuevo data en donde se selecciona solamente aquellas columnas con las que se trabajará el resto del análisis en donde con la ayuda del `.where()` y del `.isNotNull`se especifica el `ingreso_laboral` no sea nulo.
 
@@ -87,7 +87,7 @@ spark.sql("""
   FROM AnalisisSQL2
 """).summary().show
 ```
-"imagen summay_ingreso"
+![](https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/summary_ingreso.jpeg)
 
 A continuación se procede a dividir los valores de `ingreso_laboral` en rangos para lo cual primeramente se crea y se guarda en una variable `cantValoresRangos` una colección  , luego se crea una variable `minValor` que contiene el valor mínimo y `maxValor` que contiene el valor máximo, los cuales se pueden observar en la visualización realizada anteriormente. La variable `bins` contiene la cantidad de rangos, la variable `rango` en cambio tendrá hasta que dato se va a guardar en una colección a través de una operación. `minCount` guardará el valor de la variable `minValor` y `maxCount` en cambio el valor de la variable rango. Por último dentro de un `while` con la condición de que el `minCount` sea menor a `maxValor` se irá contando cuantos datos existen dentro de este rango, este proceso se ira realizando para cada rango y se procede a presentar el valor guardado en cada uno de los rangos.  
 
@@ -194,7 +194,7 @@ dataEtnias.show
 display(dataEtnias)
 ```
 
-"imagen etnia"
+![](https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/etnia.jpeg)
 
 ### 1.Cuantos son los hombres y mujeres que hay en cada una de las 2 primeras etnias mas nombradas en cada año
 
@@ -237,7 +237,7 @@ spark.sql("""
 """).show
 ```
 
-"imagen area"
+![](https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/area.jpeg)
 
 Con respecto a la anterior consulta SQL y como se puede visualizar en la imagen se procede a responder lo que dice la pregunta con un `.pivot()` de la columna `genero`, en este caso un `.groupBy()` y un `.orderBy()` de la columna `area` para que agrupe y ordene por esta en los que se refiere a los "Mestizos".
 
@@ -393,7 +393,7 @@ val dataIngresoMaxMestizos = dataEtniaMas1.groupBy("area").pivot("genero").max("
 dataIngresoMaxMestizos.show
 ```
 
-IMAGEN
+![](https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/maxingresoMestizos.jpeg)
 
 Al igual que la consulta anterior, de la data que contiene la información de los indígenas `dataEtniaMas2`, se le aplica las mismas funciones para sacar el máximo que ganan los hombres y mujeres.
 
@@ -401,7 +401,7 @@ Al igual que la consulta anterior, de la data que contiene la información de lo
 val dataIngresoMaxIndigenas = dataEtniaMas2.groupBy("area").pivot("genero").max("ingreso_laboral").orderBy("area")
 dataIngresoMaxIndigenas.show
 ```
-IMAGEN
+![](https://github.com/jecueva1997/ProgramacionAvanzada-Proyecto/blob/master/IMG/maxingresoIndi.jpeg)
 
 ### 6.En que ocupación gana el máximo el hombre y la mujer de las 2 etnias en cada área
 
